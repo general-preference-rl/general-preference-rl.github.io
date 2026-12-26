@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<!-- Adapted from the Academic Project Page Template (https://github.com/eliahuhorwitz/Academic-project-page-template), itself based on Nerfies (https://nerfies.github.io). Licensed CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/ -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>General Preference Reinforcement Learning</title>
+
+  <meta name="description" content="Online RL for open-ended tasks with a multi-dimensional reward learned from binary preference labels, and a drift monitor that detects reward hacking during training. ICLR 2027.">
+  <meta name="keywords" content="reinforcement learning, preference learning, RLHF, GRPO, reward hacking, large language models">
+  <meta name="author" content="Muhammad Umer, Muhammad Ahmed Mohsin, Ahsan Bilal, Arslan Chaudhry, Andreas Haupt, Emily Fox, John M. Cioffi">
+  <meta name="theme-color" content="#8C1515">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="General Preference Reinforcement Learning">
+  <meta property="og:description" content="Online RL for open-ended tasks with a multi-dimensional reward learned from binary preference labels, and a drift monitor that detects reward hacking during training. ICLR 2027.">
+  <!-- TODO: once the site has an address, fill it in and uncomment so shared links show a picture
+  <meta property="og:url" content="https://USERNAME.github.io/REPO/">
+  <meta property="og:image" content="https://USERNAME.github.io/REPO/static/images/social_preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  -->
+
+  <meta name="citation_title" content="General Preference Reinforcement Learning">
+  <meta name="citation_author" content="Umer, Muhammad">
+  <meta name="citation_author" content="Mohsin, Muhammad Ahmed">
+  <meta name="citation_author" content="Bilal, Ahsan">
+  <meta name="citation_author" content="Chaudhry, Arslan">
+  <meta name="citation_author" content="Haupt, Andreas">
+  <meta name="citation_author" content="Fox, Emily">
+  <meta name="citation_author" content="Cioffi, John M.">
+  <meta name="citation_publication_date" content="2027">
+  <meta name="citation_conference_title" content="International Conference on Learning Representations (ICLR)">
+  <meta name="citation_arxiv_id" content="2605.18721">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2605.18721">
+
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/katex/katex.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/katex/katex.min.js"></script>
+  <script defer src="static/katex/auto-render.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "General Preference Reinforcement Learning",
+  "description": "Online RL for open-ended tasks with a multi-dimensional reward learned from binary preference labels, and a drift monitor that detects reward hacking during training. ICLR 2027.",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Muhammad Umer",
+      "url": "https://www.linkedin.com/in/muhd-umer/",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Stanford University"
+      }
+    },
+    {
+      "@type": "Person",
+      "name": "Muhammad Ahmed Mohsin",
+      "url": "https://ahmd-mohsin.github.io/",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Stanford University"
+      }
+    },
+    {
+      "@type": "Person",
+      "name": "Ahsan Bilal",
+      "url": "https://ahsanbilal7.github.io/",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "University of Oklahoma"
+      }
+    },
+    {
+      "@type": "Person",
+      "name": "Arslan Chaudhry",
+      "url": "https://arslan-chaudhry.github.io/index.html",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Google DeepMind"
+      }
+    },
+    {
+      "@type": "Person",
+      "name": "Andreas Haupt",
+      "url": "https://www.andyhaupt.com/",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Stanford University"
+      }
+    },
+    {
+      "@type": "Person",
+      "name": "Emily Fox",
+      "url": "https://emilybfox.su.domains/",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Stanford University"
+      }
+    },
+    {
+      "@type": "Person",
+      "name": "John M. Cioffi",
+      "url": "https://cioffi-group.stanford.edu/",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Stanford University"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <main id="main-content">
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">General Preference Reinforcement Learning</h1>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><a href="https://www.linkedin.com/in/muhd-umer/" target="_blank" rel="noopener">Muhammad Umer</a><sup>1</sup>,</span>
+              <span class="author-block"><a href="https://ahmd-mohsin.github.io/" target="_blank" rel="noopener">Muhammad Ahmed Mohsin</a><sup>1</sup>,</span>
+              <span class="author-block"><a href="https://ahsanbilal7.github.io/" target="_blank" rel="noopener">Ahsan Bilal</a><sup>2</sup>,</span>
+              <span class="author-block"><a href="https://arslan-chaudhry.github.io/index.html" target="_blank" rel="noopener">Arslan Chaudhry</a><sup>3</sup>,</span>
+              <span class="author-block"><a href="https://www.andyhaupt.com/" target="_blank" rel="noopener">Andreas Haupt</a><sup>1</sup>,</span>
+              <span class="author-block"><a href="https://emilybfox.su.domains/" target="_blank" rel="noopener">Emily Fox</a><sup>1</sup>,</span>
+              <span class="author-block"><a href="https://cioffi-group.stanford.edu/" target="_blank" rel="noopener">John M. Cioffi</a><sup>1</sup></span>
+            </div>
+            <div class="is-size-5 publication-authors affiliations">
+              <span class="author-block"><sup>1</sup>Stanford University,</span>
+              <span class="author-block"><sup>2</sup>University of Oklahoma,</span>
+              <span class="author-block"><sup>3</sup>Google DeepMind</span>
+            </div>
+            <div class="is-size-5 venue">ICLR 2027</div>
+
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="https://arxiv.org/pdf/2605.18721" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2605.18721" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><svg viewBox="105.2 32.0 237.6 320.0" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="m 119.65,351.996 c -5.84961,0.13477 -11.1943,-3.29883 -13.502,-8.67578 -2.19629,-5.27051 -0.61914,-8.9668 4.19727,-15.8652 7.05469,-10.3799 78.8242,-96.5625 78.8242,-96.5625 l -15.8828,-14.8633 c -13.3809,-13.3779 -13.9561,-31.333 -1.50977,-43.7754 l 18.4922,-17.6133 -51.5977,-63.377 c -4.00586,-4.26758 -6.48535,-11.7559 -4.24805,-17.1309 2.27832,-5.53613 7.69727,-9.12891 13.6836,-9.07031 3.83398,0.0957 7.43262,1.87402 9.83789,4.86133 l 61.3691,57.0566 94.5762,-90.0703 c 3.19434,-3.08398 7.44336,-4.83984 11.8828,-4.91016 1.60449,0.0039 3.19824,0.245117 4.73242,0.714844 5.7793,1.80566 10.249,6.41797 11.8711,12.252 1.2998,5.47363 -0.27637,11.2334 -4.18164,15.2832 l -83.0859,100.011996 14.8789,13.834 c 11.0957,10.0029 11.1543,27.3906 0.12695,37.4688 l -16.2949,15.6309 56.2559,66.4434 0.0742,0.0859 0.0664,0.0899 c 5.02734,6.53125 7.43164,11.5615 4.83984,17.9395 -3.13379,5.96875 -8.69727,10.29 -15.2559,11.8516 -0.67676,0.0908 -1.35938,0.13574 -2.04297,0.13671 l -0.004,-0.0117 c -4.42871,-0.27051 -8.61035,-2.13086 -11.7754,-5.24023 l -0.13086,-0.10743 -0.12304,-0.11132 -65.207,-59.127 -89.8965,86.2402 c 0,0 -5.33398,6.47754 -10.9707,6.61133 z m 178.104,-33.041 c 0.47852,-0.002 0.95703,-0.0332 1.43164,-0.0957 4.84277,-1.33301 8.95605,-4.54004 11.4316,-8.91016 1.44922,-3.5625 1.00293,-6.45703 -4.19727,-13.2148 l -56.0586,-66.2188 -26.375,25.3027 64.9551,58.9062 c 2.33887,2.41504 5.46484,3.91113 8.8125,4.2168 v 0.0137 z M 192.436,227.402 334.446,57.244 c 2.78711,-3.48926 4.5293,-6.97949 3.3418,-10.9121 -1.16113,-4.30273 -4.43457,-7.71777 -8.68555,-9.05664 -1.08105,-0.333984 -2.20508,-0.503906 -3.33594,-0.505859 -3.20801,0.07617 -6.26953,1.35645 -8.57617,3.58789 l -142.033,135.284999 c -11.1719,11.1719 -9.48242,26.0195 1.39258,36.8945 z"/></svg></span><span>arXiv</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero teaser">
+    <div class="hero-body">
+      <figure class="container is-max-desktop">
+        <div class="scroll" tabindex="0" role="region" aria-label="Method overview figure">
+          <img class="method" src="static/images/method.svg" width="510" height="152" alt="GPRL pipeline. The policy samples G responses, a general preference model embeds each one, pairwise score matrices give one advantage per dimension, and a weighted sum of these drives the loss while a drift monitor adapts the weights and the KL coefficient.">
+        </div>
+        <figcaption><b>Overview of GPRL.</b> The policy samples a group of responses, a frozen General Preference Model scores every pair on \(k\) learned dimensions, and each dimension gets its own advantage before they are combined. A drift monitor adjusts the dimension weights and KL coefficient during training. The figure writes the weights as \(\lambda_l\); the text below uses \(w_l\).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section hero is-light" id="abstract">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>Online reinforcement learning (RL) with verifiable rewards drives emergent reasoning on math and code, but open-ended tasks have no programmatic verifier. A learned scalar reward model can be applied to these tasks in place of a verifier, yet a scalar is the wrong shape for the job. Quality is multi-dimensional, and any scalar score is an incomplete proxy that lets extended online RL collapse onto whichever axis the score is most sensitive to. Recent multi-reward methods counter this collapse by normalizing each reward separately, but they require every reward to be specified in advance. We instead learn latent quality dimensions from ordinary binary preference labels with the General Preference Model (GPM), and propose General Preference Reinforcement Learning (GPRL), which keeps these dimensions separate through the policy update. GPRL computes group-relative advantages per dimension, normalizes each on its own scale, and aggregates them with per-dimension weights. We characterize when this aggregate rejects responses that improve one dimension at the expense of the others, even when a scalar reward would favor them. The same structure yields a drift monitor that detects such exploitation during training and corrects it online. GPRL reaches length-controlled win rates of 56.51% from <code>Llama-3-8B-Instruct</code> and 74.31% from <code>Gemma-2-9B-it</code> on AlpacaEval 2.0 with the shortest responses of any method; it also outperforms offline, iterative, and scalar-reward online baselines on Arena-Hard, MT-Bench, and WildBench, and does not degrade under extended training.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="motivation">
+    <div class="container narrow">
+      <h2 class="title is-3">Motivation</h2>
+      <p>Quality spans helpfulness, factuality, safety, style and more. A scalar reward model folds these together, so inflating one dimension can look the same as improving all of them. Online RL then amplifies whichever dimension the score is most sensitive to.</p>
+      <p>Multi-reward variants of GRPO normalize each reward separately, but they need the rewards to be specified in advance. Open-ended alignment typically offers only binary preference labels, so GPRL learns its dimensions from those labels instead.</p>
+      <figure class="landscape">
+        <img src="static/images/landscape.svg" width="184" height="143" alt="Map of post-training methods by training regime (offline, iterative, online) and by whether they use a reward model. GPRL sits in the online, reward-model-based region, beside scalar reward model methods marked as prone to reward hacking.">
+        <figcaption><b>Landscape of LLM post-training methods</b>, organized by supervision source and training regime.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section hero is-light" id="method">
+    <div class="container narrow">
+      <h2 class="title is-3">Method</h2>
+      <p>GPRL keeps the GRPO training loop and changes how the advantage is computed. For each prompt \(x\), it samples \(G\) responses and passes them through a frozen GPM, which embeds each response in \(\mathbb{R}^{2k}\).</p>
+      <ol class="steps">
+        <li><b>Pairwise scores.</b> Each two-dimensional subspace \(l\) compares two responses with an antisymmetric score, and averaging over the group measures how much \(y_i\) beats the others on that dimension.
+          $$s_l(y_i, y_j \mid x) = v_i^{(2l)} v_j^{(2l-1)} - v_i^{(2l-1)} v_j^{(2l)}, \qquad \hat{s}_l^{(i)} = \tfrac{1}{G-1}\sum_{j \neq i} s_l(y_i, y_j \mid x)$$
+        </li>
+        <li><b>Per-dimension normalization.</b> Each dimension is normalized within the group on its own scale. A shared normalization would let the dimension with the widest spread drown out the rest.
+          $$\hat{A}_l^{(i)} = \frac{\hat{s}_l^{(i)} - \mu_l}{\sigma_l + \epsilon}$$
+        </li>
+        <li><b>Aggregation.</b> The weighted sum replaces the scalar advantage in the usual clipped objective. With \(k = 1\) this is GRPO.
+          $$\hat{A}^{(i)} = \sum_{l=1}^{k} w_l \, \hat{A}_l^{(i)}$$
+        </li>
+      </ol>
+      <p>Rollout infrastructure and distributed training stay the same. The added cost is one frozen GPM forward pass per response, comparable to any learned reward model.</p>
+
+      <h3 class="title is-5">Rejecting single-axis exploits</h3>
+      <p>Consider a balanced response and an exploiting response that gains on one axis \(l^\ast\) but loses on all the others. GPRL gives the exploiting response the smaller advantage whenever its weighted losses exceed its weighted gain:</p>
+      $$\sum_{l \neq l^{\ast}} w_l \,\Delta^{\text{loss}}_l \;>\; w_{l^{\ast}} \,\Delta^{\text{gain}}_{l^{\ast}}$$
+      <p>A scalar reward that ranks the exploiting response higher always favors it. During training, the condition holds for about 80% of applicable response pairs.</p>
+    </div>
+  </section>
+
+  <section class="section" id="drift">
+    <div class="container narrow">
+      <h2 class="title is-3">Drift Control</h2>
+      <p>When a policy starts exploiting one axis, the variance of its scores concentrates there. GPRL tracks each dimension's share of the variance, \(\alpha_l^{(t)}\), and measures how far the profile has moved from where it started:</p>
+      $$\mathcal{D}(t) = \mathrm{KL}\big(\alpha^{(t)} \,\|\, \alpha^{(0)}\big)$$
+      <p>While \(\mathcal{D}(t)\) is above a threshold \(\tau\), a controller lowers the weight of the over-grown axis, raises the others and tightens the KL trust region. Once drift subsides, both relax back to their starting values. No external evaluation is involved.</p>
+    </div>
+    <figure class="container is-max-desktop">
+      <div class="row three">
+        <div><img src="static/images/drift_a.png" width="1121" height="834" loading="lazy" alt="Three variance shares stay flat over training."><p>Healthy run</p></div>
+        <div><img src="static/images/drift_b.png" width="1121" height="834" loading="lazy" alt="One variance share grows from about 0.25 to 0.8 while the others shrink."><p>Hacked run</p></div>
+        <div><img src="static/images/drift_c.png" width="1225" height="834" loading="lazy" alt="Drift stays at zero in the healthy run, climbs past the threshold in the hacked run, and falls back after correction. A scalar reward model score climbs throughout."><p>Drift over training</p></div>
+      </div>
+      <figcaption><b>Illustration of dimensional drift.</b> The variance profile holds its shape in healthy training and collapses onto one dimension under hacking. Drift then crosses \(\tau\), which triggers the controller. A scalar reward score keeps climbing and gives no such warning.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section hero is-light" id="results">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3">Results</h2>
+      <p class="lead">GPRL leads DPO, SimPO, SPPO, GPO and GRPO on all four benchmarks from both base policies. Against GRPO with a scalar reward model, it gains 14.59 points of length-controlled win rate on Llama-3 and 12.56 on Gemma-2.</p>
+      <div class="bench-tabs" role="tablist" aria-label="Benchmark" id="result-tabs" hidden>
+        <button role="tab" id="t1" aria-controls="p1">AlpacaEval 2.0</button>
+        <button role="tab" id="t2" aria-controls="p2">Arena-Hard and MT-Bench</button>
+        <button role="tab" id="t3" aria-controls="p3">WildBench</button>
+      </div>
+      <div class="bench" role="tabpanel" id="p1" aria-labelledby="t1">
+<div class="scroll"><table>
+  <thead><tr><th>Method</th><th class="left">Reward model</th><th>LC. WR ↑</th><th>WR ↑</th><th>Avg. length ↓</th></tr></thead>
+  <tbody>
+    <tr><th colspan="5">Base policy: Llama-3-8B-Instruct</th></tr>
+    <tr><td>DPO</td><td class="left">–</td><td>40.30</td><td>37.90</td><td>1837</td></tr>
+    <tr><td>SimPO</td><td class="left">–</td><td>44.70</td><td>40.50</td><td>1825</td></tr>
+    <tr class="group"><td>SPPO</td><td class="left">2B BT</td><td>40.01</td><td>42.12</td><td>2136</td></tr>
+    <tr><td>SPPO</td><td class="left">2B GPM</td><td>36.06</td><td>45.61</td><td>2498</td></tr>
+    <tr><td>SPPO</td><td class="left">8B BT</td><td>42.55</td><td>40.92</td><td>1948</td></tr>
+    <tr><td>SPPO</td><td class="left">8B GPM</td><td>39.45</td><td>41.64</td><td>2385</td></tr>
+    <tr><td>GPO</td><td class="left">2B BT</td><td>42.21</td><td>44.20</td><td>2151</td></tr>
+    <tr><td>GPO</td><td class="left">2B GPM</td><td>37.74</td><td>48.25</td><td>2582</td></tr>
+    <tr><td>GPO</td><td class="left">8B BT</td><td>40.37</td><td>38.56</td><td>1969</td></tr>
+    <tr><td>GPO</td><td class="left">8B GPM</td><td>38.98</td><td>41.54</td><td>3249</td></tr>
+    <tr class="group"><td>GRPO</td><td class="left">2B BT</td><td>39.87</td><td>38.21</td><td>1925</td></tr>
+    <tr><td>GRPO</td><td class="left">8B BT</td><td>41.92</td><td>40.51</td><td>1893</td></tr>
+    <tr><td>GPRL</td><td class="left">2B GPM</td><td>51.08</td><td>45.21</td><td>1699</td></tr>
+    <tr class="ours"><td>GPRL (ours)</td><td class="left">8B GPM</td><td>56.51</td><td>48.33</td><td>1600</td></tr>
+    <tr><th colspan="5">Base policy: Gemma-2-9B-it</th></tr>
+    <tr><td>DPO</td><td class="left">–</td><td>62.10</td><td>60.80</td><td>1985</td></tr>
+    <tr><td>SimPO</td><td class="left">–</td><td>67.20</td><td>63.40</td><td>1845</td></tr>
+    <tr class="group"><td>SPPO</td><td class="left">8B BT</td><td>60.84</td><td>61.32</td><td>2012</td></tr>
+    <tr><td>SPPO</td><td class="left">8B GPM</td><td>61.20</td><td>62.75</td><td>2329</td></tr>
+    <tr><td>GPO</td><td class="left">8B BT</td><td>59.45</td><td>60.18</td><td>2045</td></tr>
+    <tr><td>GPO</td><td class="left">8B GPM</td><td>60.35</td><td>62.19</td><td>2452</td></tr>
+    <tr class="group"><td>GRPO</td><td class="left">8B BT</td><td>61.75</td><td>58.20</td><td>1940</td></tr>
+    <tr class="ours"><td>GPRL (ours)</td><td class="left">8B GPM</td><td>74.31</td><td>67.42</td><td>1791</td></tr>
+  </tbody>
+</table></div>
+        <p class="table-note"><b>AlpacaEval 2.0.</b> Length-controlled win rate (LC. WR), raw win rate and average response length against <code>gpt-4-turbo</code>, which is also the judge. BT is a scalar Bradley-Terry reward model. SPPO and GPO are at iteration 3, GRPO and GPRL at epoch 3.</p>
+      </div>
+      <div class="bench" role="tabpanel" id="p2" aria-labelledby="t2">
+<div class="scroll"><table>
+  <thead><tr><th>Method</th><th class="left">Reward model</th><th>Arena-Hard v2 WR ↑</th><th>MT-Bench ↑</th></tr></thead>
+  <tbody>
+    <tr><th colspan="4">Base policy: Llama-3-8B-Instruct</th></tr>
+    <tr><td>DPO</td><td class="left">–</td><td>0.9</td><td>7.90</td></tr>
+    <tr><td>SimPO</td><td class="left">–</td><td>1.0</td><td>8.03</td></tr>
+    <tr class="group"><td>SPPO</td><td class="left">8B BT</td><td>0.9</td><td>8.02</td></tr>
+    <tr><td>SPPO</td><td class="left">8B GPM</td><td>0.9</td><td>8.12</td></tr>
+    <tr><td>GPO</td><td class="left">8B BT</td><td>0.8</td><td>7.87</td></tr>
+    <tr><td>GPO</td><td class="left">8B GPM</td><td>0.9</td><td>8.03</td></tr>
+    <tr class="group"><td>GRPO</td><td class="left">8B BT</td><td>0.8</td><td>7.69</td></tr>
+    <tr class="ours"><td>GPRL (ours)</td><td class="left">8B GPM</td><td>1.3</td><td>8.33</td></tr>
+    <tr><th colspan="4">Base policy: Gemma-2-9B-it</th></tr>
+    <tr><td>DPO</td><td class="left">–</td><td>2.2</td><td>8.82</td></tr>
+    <tr><td>SimPO</td><td class="left">–</td><td>2.4</td><td>8.89</td></tr>
+    <tr class="group"><td>SPPO</td><td class="left">8B BT</td><td>2.2</td><td>8.84</td></tr>
+    <tr><td>SPPO</td><td class="left">8B GPM</td><td>2.0</td><td>8.90</td></tr>
+    <tr><td>GPO</td><td class="left">8B BT</td><td>2.1</td><td>8.80</td></tr>
+    <tr><td>GPO</td><td class="left">8B GPM</td><td>2.2</td><td>8.88</td></tr>
+    <tr class="group"><td>GRPO</td><td class="left">8B BT</td><td>2.2</td><td>8.79</td></tr>
+    <tr class="ours"><td>GPRL (ours)</td><td class="left">8B GPM</td><td>2.7</td><td>9.08</td></tr>
+  </tbody>
+</table></div>
+        <p class="table-note"><b>Arena-Hard v2 and MT-Bench.</b> Win rate on Arena-Hard v2 hard prompts is against the official <code>o3-mini-2025-01-31</code> baseline. Absolute scores are low because neither base policy is strong on adversarial reasoning.</p>
+      </div>
+      <div class="bench" role="tabpanel" id="p3" aria-labelledby="t3">
+<div class="scroll"><table>
+  <thead><tr><th>Method</th><th class="left">Reward model</th><th>WB-Score ↑</th><th>WB-Reward ↑</th></tr></thead>
+  <tbody>
+    <tr><th colspan="4">Base policy: Llama-3-8B-Instruct</th></tr>
+    <tr><td>DPO</td><td class="left">–</td><td>35.90</td><td>8.16</td></tr>
+    <tr><td>SimPO</td><td class="left">–</td><td>37.05</td><td>9.57</td></tr>
+    <tr class="group"><td>SPPO</td><td class="left">8B BT</td><td>36.14</td><td>8.33</td></tr>
+    <tr><td>SPPO</td><td class="left">8B GPM</td><td>35.21</td><td>7.18</td></tr>
+    <tr><td>GPO</td><td class="left">8B BT</td><td>35.87</td><td>8.25</td></tr>
+    <tr><td>GPO</td><td class="left">8B GPM</td><td>35.98</td><td>7.42</td></tr>
+    <tr class="group"><td>GRPO</td><td class="left">8B BT</td><td>35.41</td><td>8.62</td></tr>
+    <tr class="ours"><td>GPRL (ours)</td><td class="left">8B GPM</td><td>37.98</td><td>11.15</td></tr>
+    <tr><th colspan="4">Base policy: Gemma-2-9B-it</th></tr>
+    <tr><td>DPO</td><td class="left">–</td><td>53.21</td><td>28.36</td></tr>
+    <tr><td>SimPO</td><td class="left">–</td><td>54.89</td><td>29.12</td></tr>
+    <tr class="group"><td>SPPO</td><td class="left">8B BT</td><td>52.54</td><td>28.31</td></tr>
+    <tr><td>SPPO</td><td class="left">8B GPM</td><td>51.80</td><td>27.60</td></tr>
+    <tr><td>GPO</td><td class="left">8B BT</td><td>51.40</td><td>27.67</td></tr>
+    <tr><td>GPO</td><td class="left">8B GPM</td><td>50.17</td><td>27.90</td></tr>
+    <tr class="group"><td>GRPO</td><td class="left">8B BT</td><td>53.11</td><td>28.39</td></tr>
+    <tr class="ours"><td>GPRL (ours)</td><td class="left">8B GPM</td><td>56.79</td><td>31.04</td></tr>
+  </tbody>
+</table></div>
+        <p class="table-note"><b>WildBench.</b> Calibrated WB-Score and task-balanced WB-Reward against the three official baseline references.</p>
+      </div>
+
+      <h3 class="title is-5">Per-category results</h3>
+      <p class="lead">From Llama-3-8B-Instruct, the largest single-category gains are on MT-Bench coding (+1.00 over the strongest iterative baseline) and WildBench math and data (+2.84 over GRPO). SimPO stays ahead on WildBench coding.</p>
+      <figure>
+        <div class="row two radars">
+          <div><img src="static/images/mt_radar.jpg" width="665" height="546" loading="lazy" alt="Radar chart of MT-Bench scores in eight categories for six methods. GPRL extends furthest on coding and extraction."><p>MT-Bench</p></div>
+          <div><img src="static/images/wild_radar.jpg" width="640" height="507" loading="lazy" alt="Radar chart of WildBench scores in five categories for six methods. GPRL extends furthest on math and data and on planning."><p>WildBench</p></div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="extended">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3">Extended Training</h2>
+      <p class="lead">With the drift controller on, GPRL stays within one point of its peak through five epochs. With it off, both runs peak at epoch 2 and then fall, finishing 8.65 points below the controller-on run with the 8B GPM and 10.91 below it with the 2B GPM.</p>
+      <div class="legend"><span>Controller on</span><span class="off">Controller off</span></div>
+      <div class="charts">
+        <div><h3>8B GPM</h3><div class="chart" id="chart-8b" data-label="8B GPM. Controller on ends at 56.47, controller off at 47.82."></div></div>
+        <div><h3>2B GPM</h3><div class="chart" id="chart-2b" data-label="2B GPM. Controller on ends at 50.18, controller off at 39.27."></div></div>
+      </div>
+      <p class="table-note"><b>AlpacaEval 2.0 length-controlled win rate (%)</b> by epoch, from Llama-3-8B-Instruct. The vertical axis starts at 36.</p>
+      <details><summary>Show the numbers</summary>
+        <div class="scroll" tabindex="0" role="region" aria-label="Table"><table class="compact">
+          <thead><tr><th>Reward model</th><th class="left">Controller</th><th>Epoch 1</th><th>Epoch 2</th><th>Epoch 3</th><th>Epoch 4</th><th>Epoch 5</th></tr></thead>
+          <tbody>
+            <tr><td>8B GPM</td><td class="left">On</td><td>49.83</td><td>53.96</td><td>56.51</td><td>56.84</td><td>56.47</td></tr>
+            <tr><td>8B GPM</td><td class="left">Off</td><td>49.74</td><td>55.92</td><td>52.84</td><td>51.46</td><td>47.82</td></tr>
+            <tr class="group"><td>2B GPM</td><td class="left">On</td><td>45.62</td><td>48.93</td><td>51.08</td><td>50.81</td><td>50.18</td></tr>
+            <tr><td>2B GPM</td><td class="left">Off</td><td>45.39</td><td>48.62</td><td>47.13</td><td>43.85</td><td>39.27</td></tr>
+          </tbody>
+        </table></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section hero is-light" id="ablations">
+    <div class="container narrow">
+      <h2 class="title is-3">Ablations</h2>
+      <p>Moving from one scalar head to three transitive heads gains 8.92 points. Replacing those heads with GPM subspaces gains a further 5.67 points with the same data, normalization and controller. Per-dimension normalization also shortens responses, from 2104 to 1600 on average.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Table"><table class="compact">
+        <thead><tr><th>Reward</th><th class="left">Normalization</th><th>LC. WR ↑</th><th>Avg. length ↓</th></tr></thead>
+        <tbody>
+          <tr><td>One scalar head (GRPO)</td><td class="left">–</td><td>41.92</td><td>1893</td></tr>
+          <tr><td>Three transitive heads</td><td class="left">Per dimension</td><td>50.84</td><td>1816</td></tr>
+          <tr><td>GPM, k = 3</td><td class="left">Global</td><td>52.34</td><td>2104</td></tr>
+          <tr class="ours"><td>GPM, k = 3 (GPRL)</td><td class="left">Per dimension</td><td>56.51</td><td>1600</td></tr>
+        </tbody>
+      </table></div>
+      <p class="table-note">AlpacaEval 2.0 from Llama-3-8B-Instruct with 8B reward models at epoch 3. The drift controller is on in every row except the first.</p>
+
+      <h3 class="title is-5">Number of dimensions</h3>
+      <p>Performance peaks at \(k = 3\) with a GPM trained on <code>Skywork-Reward</code>, and at \(k = 2\) with one trained on <code>HelpSteer2-Preference</code>. In the second case, one learned dimension tracks overall quality and the other tracks style, through verbosity and complexity.</p>
+
+      <h3 class="title is-5">Limitations</h3>
+      <p>GPRL cannot recover a quality axis that its preference model does not represent. The learned dimensions are latent, so labels alone do not fix what each one means. The controller has no convergence guarantee, drift measures variance concentration rather than quality itself, and all benchmarks here use automatic judges.</p>
+    </div>
+  </section>
+
+  <section class="section" id="BibTeX">
+    <div class="container narrow content">
+      <div class="bibtex-header">
+        <h2 class="title">BibTeX</h2>
+        <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+          <i class="fas fa-copy"></i>
+          <span class="copy-text">Copy</span>
+        </button>
+      </div>
+      <pre id="bibtex-code" tabindex="0"><code>@inproceedings{umer2027gprl,
+  title     = {General Preference Reinforcement Learning},
+  author    = {Umer, Muhammad and Mohsin, Muhammad Ahmed and
+               Bilal, Ahsan and Chaudhry, Arslan and
+               Haupt, Andreas and Fox, Emily and Cioffi, John M.},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027},
+  url       = {https://arxiv.org/abs/2605.18721}
+}</code></pre>
+    </div>
+  </section>
+  </main>
+
+</body>
+</html>
